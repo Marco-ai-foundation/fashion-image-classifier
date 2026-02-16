@@ -154,5 +154,16 @@ fashion-image-classifier/
 **Marco** — Étudiant en ingénierie informatique (ESIEA), spécialisation IA & Data Science.
 En recherche d'alternance Data Analyst / Data Scientist.
 
+
+ATTENTION ! le modèle a appris des patterns spécifiques au dataset (silhouettes 28×28 en niveaux de gris) qui n'existent pas dans des photos réelles. La solution serait d'utiliser le Transfer Learning avec un modèle pré-entraîné sur ImageNet comme ResNet, qui a déjà appris des features visuelles universelles.
+
+La vraie solution en production
+En entreprise, on ne construit jamais un CNN from scratch sur 28×28 pixels. On utilise le Transfer Learning :
+ResNet18 (pré-entraîné sur 14 millions d'images réelles)
+    
+→ On remplace la dernière couche par nos 10 catégories
+→ On fine-tune sur nos propres images en haute résolution
+→ Résultat : +95% accuracy sur de vraies photos
+
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://www.linkedin.com/in/marc-olivier-rhamdi-emaleu-kakanou-44a954301/)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/Marco-ai-foundation)
